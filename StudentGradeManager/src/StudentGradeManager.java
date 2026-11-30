@@ -101,7 +101,7 @@ public class StudentGradeManager extends JFrame {
      * και δημιουργεί το γραφικό περιβάλλον.
      */
     public StudentGradeManager() {
-        DecimalFormatSymbols greekSymbols = new DecimalFormatSymbols(new Locale("el", "GR"));
+        DecimalFormatSymbols greekSymbols = new DecimalFormatSymbols(Locale.forLanguageTag("el-GR"));
         greekSymbols.setDecimalSeparator(',');
         averageFormat = new DecimalFormat("0.00", greekSymbols);
         gradeFormat = new DecimalFormat("0.###", greekSymbols);
@@ -671,7 +671,7 @@ public class StudentGradeManager extends JFrame {
     private String createComparisonKey(String name) {
         String withoutAccents = Normalizer.normalize(normalizeName(name), Normalizer.Form.NFD)
                 .replaceAll("\\p{M}", "");
-        return withoutAccents.toLowerCase(new Locale("el", "GR")).replace('ς', 'σ');
+        return withoutAccents.toLowerCase(Locale.forLanguageTag("el-GR")).replace('ς', 'σ');
     }
 
     /**
