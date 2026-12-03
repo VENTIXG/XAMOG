@@ -28,6 +28,19 @@ if errorlevel 1 (
     exit /b 1
 )
 
+if not exist "src\Student.java" (
+    echo.
+    echo [ERROR] The folder "src" with the Java files was not found next to Run.bat.
+    echo Current folder: %CD%
+    echo.
+    echo Did you open Run.bat directly from inside the ZIP file?
+    echo First right-click the ZIP file, choose "Extract All", and then
+    echo run Run.bat from the extracted folder.
+    echo.
+    pause
+    exit /b 1
+)
+
 if not exist "out" mkdir "out"
 
 echo Compiling source files...
